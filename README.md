@@ -1,3 +1,12 @@
+---
+title: Industrial Defect Classifier
+emoji: 🏭
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+pinned: false
+---
+
 # Industrial Surface Defect Classifier (ISDC)
 
 A machine learning project designed to detect and classify industrial surface defects using computer vision.
