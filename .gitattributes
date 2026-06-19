@@ -1,0 +1,2 @@
+idc/models/*.pth filter=lfs diff=lfs merge=lfs -text
+idc/models/best_model.pth filter=lfs diff=lfs merge=lfs -text
