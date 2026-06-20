@@ -60,6 +60,7 @@ model = model.to(device)
 criterion = nn.CrossEntropyLoss()
 optimizer = optim.Adam(model.parameters(), lr=0.001)
 best_acc = 0
+epochs_no_improve = 0
 # Training Loop
 for epoch in range(10):
     model.train()
@@ -91,13 +92,24 @@ for epoch in range(10):
         f"Loss={running_loss:.4f} "
         f"Val Accuracy={acc:.2f}%"
     )
+    
+    # Early Stopping Logic
     if acc > best_acc:
         best_acc = acc
+        epochs_no_improve = 0
         torch.save(
             model.state_dict(),
             os.path.join(MODELS_DIR, "best_model.pth")
         )
-        print("Model Saved!")
-print(f"\nBest Accuracy: {best_acc:.2f}%")
+        print("Model Saved (Accuracy Improved)!")
+    else:
+        epochs_no_improve += 1
+        print(f"No improvement for {epochs_no_improve} epoch(s).")
+        
+    if epochs_no_improve >= 3:
+        print(f"Early stopping triggered after {epoch+1} epochs.")
+        break
+
+print(f"\nTraining Complete. Best Accuracy: {best_acc:.2f}%")
 print(TRAIN_DIR)
 print(VAL_DIR)
